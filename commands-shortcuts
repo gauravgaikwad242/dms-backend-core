@@ -1,0 +1,15 @@
+mkdir controller service repository entity dto mapper enums
+
+check if flyway there
+ - SELECT *  FROM flyway_schema_history ORDER BY installed_rank;
+
+trivy
+
+docker run --rm -v "C:\Users\gaikw\Desktop\Developer\Dependency-management-system\frontend\dms-ui:/work" aquasec/trivy:latest fs --format cyclonedx --output /work/sbom.json /work
+
+purl regex 
+
+- ^(pkg):([a-z][a-z0-9.-]*)/((?:[^/@?#]+/)*)?([^/@?#]+)(?:@([^/?#]+))?(?:\?([^#]+))?(?:#(.+))?$
+
+cyclone dx library 
+- https://mvnrepository.com/artifact/org.cyclonedx/cyclonedx-core-java/13.5.0
