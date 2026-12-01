@@ -13,3 +13,11 @@ purl regex
 
 cyclone dx library 
 - https://mvnrepository.com/artifact/org.cyclonedx/cyclonedx-core-java/13.5.0
+
+purl processing
+- PackageURL purl = new PackageURL("pkg:npm/rxjs@7.8.2");
+			System.out.println(purl.getType());
+			System.out.println(purl.getNamespace());
+			System.out.println(purl.getName());
+			System.out.println(purl.getVersion());
+			System.out.println(purl.getQualifiers());

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.dms.core.application.dto.ApplicationDto;
 import com.dms.core.application.service.ApplicationServiceImpl;
+import com.dms.core.common.exception.EntityAlreadyExistException;
 
 @RestController
 @RequestMapping("/api/application")
@@ -25,8 +26,8 @@ public class ApplicationController {
         return ResponseEntity.ok("{\"message\": \"Application API is working!\"}");
     }
 
-    @PostMapping("save")
-    public ApplicationDto save(@RequestBody ApplicationDto application) {
-        return this.applicationService.save(application);
+    @PostMapping("create")
+    public ApplicationDto createApplication(@RequestBody ApplicationDto application) {
+        return this.applicationService.createApplication(application);
     }
 }

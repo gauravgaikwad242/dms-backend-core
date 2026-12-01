@@ -6,6 +6,7 @@ import com.dms.core.application.dto.ApplicationDto;
 import com.dms.core.application.entity.Application;
 import com.dms.core.application.mapper.ApplicationMapper;
 import com.dms.core.application.repository.ApplicationRepository;
+import com.dms.core.common.exception.EntityAlreadyExistException;
 
 @Service 
 public class ApplicationServiceImpl extends BaseService<Application, ApplicationDto> {
@@ -38,6 +39,20 @@ public class ApplicationServiceImpl extends BaseService<Application, Application
     public ApplicationDto findById(String id) {
         // Implement find logic here
         return null;
+    }
+
+    public Boolean doesApplicationCodeExist(String applicationCode) {
+        return this.applicationRepository.existsByApplicationCode(applicationCode);
+    }
+
+    public ApplicationDto createApplication(ApplicationDto dto) {
+        if (doesApplicationCodeExist(dto.getApplicationCode())) {
+            throw new EntityAlreadyExistException("Application with code already exists.");
+        }
+        dto.setApplicationCode(dto.getApplicationCode().trim().toUpperCase());
+
+
+        return this.save(dto);
     }
     
 }
