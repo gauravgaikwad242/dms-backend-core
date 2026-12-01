@@ -1,5 +1,10 @@
 package com.dms.core.application.service;
 
+import java.util.UUID;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.dms.core.application.dto.ApplicationDto;
@@ -7,6 +12,8 @@ import com.dms.core.application.entity.Application;
 import com.dms.core.application.mapper.ApplicationMapper;
 import com.dms.core.application.repository.ApplicationRepository;
 import com.dms.core.common.exception.EntityAlreadyExistException;
+import com.dms.core.common.exception.EntityNotFoundException;
+import com.dms.core.common.model.api.request.ApiPageRequest;
 
 @Service 
 public class ApplicationServiceImpl extends BaseService<Application, ApplicationDto> {
@@ -36,9 +43,11 @@ public class ApplicationServiceImpl extends BaseService<Application, Application
     }
 
     @Override
-    public ApplicationDto findById(String id) {
-        // Implement find logic here
-        return null;
+    public ApplicationDto findById(UUID id) {
+       
+        return this.applicationRepository.findById(id)
+        .map(dto -> this.applicationMapper.entityToDto(dto))
+        .orElseThrow(()-> new EntityNotFoundException("ID not found"));
     }
 
     public Boolean doesApplicationCodeExist(String applicationCode) {
@@ -46,13 +55,20 @@ public class ApplicationServiceImpl extends BaseService<Application, Application
     }
 
     public ApplicationDto createApplication(ApplicationDto dto) {
+        dto.setApplicationCode(dto.getApplicationCode().trim().toUpperCase());
+
         if (doesApplicationCodeExist(dto.getApplicationCode())) {
             throw new EntityAlreadyExistException("Application with code already exists.");
         }
-        dto.setApplicationCode(dto.getApplicationCode().trim().toUpperCase());
 
 
         return this.save(dto);
+    }
+
+    public void listApplications(ApiPageRequest request) {
+        Pageable pageRequest = PageRequest.of(request.getPageNo(), request.getLimit());
+        Page<Application> page = this.applicationRepository.findAll(pageRequest);
+      // implement pageresponse model class
     }
     
 }

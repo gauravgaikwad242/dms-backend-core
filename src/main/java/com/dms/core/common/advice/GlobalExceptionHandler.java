@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.dms.core.common.exception.EntityAlreadyExistException;
+import com.dms.core.common.exception.EntityNotFoundException;
 import com.dms.core.common.model.api.ApiErrorResponse;
 
 @RestControllerAdvice
@@ -43,14 +44,29 @@ public class GlobalExceptionHandler {
     // }
 
     @ExceptionHandler({ EntityAlreadyExistException.class })
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ApiErrorResponse requestValidationExceptionHandler(RuntimeException ex) {
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiErrorResponse entityAlreadyExistExceptionHandler(RuntimeException ex) {
         ApiErrorResponse response = new ApiErrorResponse(
                 false,
                 Instant.now(),
-                HttpStatus.BAD_REQUEST.value(),
+                HttpStatus.CONFLICT.value(),
                 EntityAlreadyExistException.class.getSimpleName(),
                 "VALIDATION_ERROR",
+                ex.getMessage(),
+                "",
+                null);
+        return response;
+    }
+
+    @ExceptionHandler({ EntityNotFoundException.class })
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiErrorResponse entityNotFoundExceptionHandler(RuntimeException ex) {
+        ApiErrorResponse response = new ApiErrorResponse(
+                false,
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                EntityNotFoundException.class.getSimpleName(),
+                "",
                 ex.getMessage(),
                 "",
                 null);

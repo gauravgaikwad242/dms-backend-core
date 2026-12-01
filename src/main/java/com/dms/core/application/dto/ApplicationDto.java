@@ -16,7 +16,7 @@ import lombok.Setter;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class ApplicationDto {
+public class ApplicationDto extends BaseEntityDto {
 
     @NotBlank(message = "Application Code is required")
     @Size(min = 1, max = 50, message = "Application code can be from 1 to 50 character length")
