@@ -16,6 +16,7 @@ import lombok.Setter;
 @AllArgsConstructor 
 public class BaseEntityDto {
 
+    // TODO implement group or payload
     private UUID id;
     private Instant createdAt;
     private Instant updatedAt;

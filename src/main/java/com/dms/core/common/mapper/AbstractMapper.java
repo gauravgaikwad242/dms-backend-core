@@ -46,4 +46,8 @@ public abstract class AbstractMapper<E, Dto> {
         return UtilityFunction.getStream(entityList).map(this::entityToDto).collect(Collectors.toList());
     }
 
+    public List<E> dtoListToEntityList(List<Dto> dtoList) {
+        return UtilityFunction.getStream(dtoList).map(this::dtoToEntity).collect(Collectors.toList());
+    }
+
 }

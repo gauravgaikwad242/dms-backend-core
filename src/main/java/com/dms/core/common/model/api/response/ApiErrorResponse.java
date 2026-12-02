@@ -1,4 +1,4 @@
-package com.dms.core.common.model.api;
+package com.dms.core.common.model.api.response;
 
 import java.time.Instant;
 

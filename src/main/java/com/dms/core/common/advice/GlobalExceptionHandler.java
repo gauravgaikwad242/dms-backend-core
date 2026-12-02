@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.dms.core.common.exception.EntityAlreadyExistException;
 import com.dms.core.common.exception.EntityNotFoundException;
-import com.dms.core.common.model.api.ApiErrorResponse;
+import com.dms.core.common.model.api.response.ApiErrorResponse;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {

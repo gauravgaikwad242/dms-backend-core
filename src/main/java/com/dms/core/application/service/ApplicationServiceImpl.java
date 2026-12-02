@@ -1,5 +1,6 @@
 package com.dms.core.application.service;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
@@ -14,8 +15,9 @@ import com.dms.core.application.repository.ApplicationRepository;
 import com.dms.core.common.exception.EntityAlreadyExistException;
 import com.dms.core.common.exception.EntityNotFoundException;
 import com.dms.core.common.model.api.request.ApiPageRequest;
+import com.dms.core.common.model.api.response.ApiResponsePaginated;
 
-@Service 
+@Service
 public class ApplicationServiceImpl extends BaseService<Application, ApplicationDto> {
     private final ApplicationRepository applicationRepository;
     private final ApplicationMapper applicationMapper;
@@ -33,8 +35,18 @@ public class ApplicationServiceImpl extends BaseService<Application, Application
 
     @Override
     public ApplicationDto update(ApplicationDto dto) {
-        // Implement update logic here
-        return null;
+        Application application = this.applicationRepository.findById(dto.getId())
+                .orElseThrow(() -> new EntityNotFoundException("ID not found"));
+                
+        // applicationCode is immutable, so we don't update it here
+        application.setName(dto.getName());        
+        application.setDescription(dto.getDescription());
+        application.setCriticality(dto.getCriticality());
+        application.setStatus(dto.getStatus());
+
+        this.applicationRepository.save(application);
+
+        return this.applicationMapper.entityToDto(application);
     }
 
     @Override
@@ -44,10 +56,10 @@ public class ApplicationServiceImpl extends BaseService<Application, Application
 
     @Override
     public ApplicationDto findById(UUID id) {
-       
+
         return this.applicationRepository.findById(id)
-        .map(dto -> this.applicationMapper.entityToDto(dto))
-        .orElseThrow(()-> new EntityNotFoundException("ID not found"));
+                .map(dto -> this.applicationMapper.entityToDto(dto))
+                .orElseThrow(() -> new EntityNotFoundException("ID not found"));
     }
 
     public Boolean doesApplicationCodeExist(String applicationCode) {
@@ -61,14 +73,18 @@ public class ApplicationServiceImpl extends BaseService<Application, Application
             throw new EntityAlreadyExistException("Application with code already exists.");
         }
 
-
         return this.save(dto);
     }
 
-    public void listApplications(ApiPageRequest request) {
+    public ApiResponsePaginated<ApplicationDto> listApplications(ApiPageRequest request) {
+
         Pageable pageRequest = PageRequest.of(request.getPageNo(), request.getLimit());
-        Page<Application> page = this.applicationRepository.findAll(pageRequest);
-      // implement pageresponse model class
+        Page<Application> applicationsPage = this.applicationRepository.findAll(pageRequest);
+
+        List<ApplicationDto> applicationDtos = this.applicationMapper
+                .entityListToDtoList(applicationsPage.getContent());
+
+        return new ApiResponsePaginated<>(applicationsPage, applicationDtos);
     }
-    
+
 }
