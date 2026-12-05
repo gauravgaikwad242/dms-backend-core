@@ -18,8 +18,7 @@ public class WebConfig implements WebMvcConfigurer {
                         "PUT",
                         "PATCH",
                         "DELETE",
-                        "OPTIONS"
-                )
+                        "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true)
                 .maxAge(3600);

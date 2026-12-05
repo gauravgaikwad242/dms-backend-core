@@ -8,7 +8,7 @@ public class ApiPaginationSortRequest extends ApiPageRequest {
 
     public String simpleSortField;
     public Sort.Direction simpleSortDirection;
-    
+
     public Map<String, Integer> sortFieldPriorityMap;
     public Map<String, Sort.Direction> sortFieldDirectionMap;
 

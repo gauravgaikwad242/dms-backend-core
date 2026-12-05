@@ -20,7 +20,7 @@ public abstract class AbstractMapper<E, Dto> {
 
     public AbstractMapper(ModelMapper modelMapper,
             @Qualifier("configuredModelMapper") ModelMapper configuredModelMapper,
-            Class<Dto> dtoClass, Class<E> entityClass) {
+            Class<E> entityClass, Class<Dto> dtoClass) {
         this.modelMapper = modelMapper;
         this.configuredModelMapper = configuredModelMapper;
         this.dtoClass = dtoClass;

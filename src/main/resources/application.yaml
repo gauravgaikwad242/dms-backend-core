@@ -4,8 +4,8 @@ spring:
 
   datasource:
     url: jdbc:postgresql://localhost:5432/dms_db
-    username: 
-    password: 
+    username:
+    password:
     driver-class-name: org.postgresql.Driver
 
   flyway:

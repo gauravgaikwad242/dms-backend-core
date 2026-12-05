@@ -4,7 +4,7 @@ import java.util.List;
 
 import lombok.Data;
 
-@Data 
+@Data
 public class ApiResponse<R> {
     private boolean success = true;
     private R data;

@@ -53,5 +53,4 @@ public class ApplicationController {
         return new ApiResponse<>(this.applicationService.update(application));
     }
 
-
 }

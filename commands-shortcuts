@@ -7,6 +7,8 @@ trivy
 
 docker run --rm -v "C:\Users\gaikw\Desktop\Developer\Dependency-management-system\frontend\dms-ui:/work" aquasec/trivy:latest fs --format cyclonedx --output /work/sbom.json /work
 
+trivy commands : https://trivy.dev/docs/v0.68/guide/target/repository/
+
 purl regex 
 
 - ^(pkg):([a-z][a-z0-9.-]*)/((?:[^/@?#]+/)*)?([^/@?#]+)(?:@([^/?#]+))?(?:\?([^#]+))?(?:#(.+))?$
@@ -21,3 +23,6 @@ purl processing
 			System.out.println(purl.getName());
 			System.out.println(purl.getVersion());
 			System.out.println(purl.getQualifiers());
+
+criteria builder article 
+- https://medium.com/@tteekaayy/dynamic-query-building-with-spring-data-jpa-a-step-by-step-tutorial-04b7a3ab87de

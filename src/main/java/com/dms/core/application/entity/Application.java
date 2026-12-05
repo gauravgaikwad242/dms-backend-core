@@ -1,5 +1,8 @@
 package com.dms.core.application.entity;
 
+import java.util.List;
+
+import com.dms.core.application.entity.application_package.ApplicationPackage;
 import com.dms.core.application.enums.ApplicationCriticality;
 import com.dms.core.application.enums.ApplicationStatus;
 
@@ -7,11 +10,13 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-@Table(name = "applications")
+@Table(name = "application")
 @Entity
 @Getter
 @Setter
@@ -26,7 +31,7 @@ public class Application extends BaseEntity {
     @Column(name = "description")
     private String description;
 
-    @Column(name = "criticality")
+    @Column(name = "criticality", nullable = false)
     @Enumerated(EnumType.STRING)
     private ApplicationCriticality criticality;
 
@@ -34,6 +39,10 @@ public class Application extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private ApplicationStatus status;
 
-    public Application() {}
+    @OneToMany(mappedBy = "application", fetch = FetchType.LAZY)
+    private List<ApplicationPackage> applicationPackages;
+
+    public Application() {
+    }
 
 }

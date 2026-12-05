@@ -1,9 +1,11 @@
 package com.dms.core.application.dto;
 
+import com.dms.core.application.dto.application_package.ApplicationPackageDto;
 import com.dms.core.application.enums.ApplicationCriticality;
 import com.dms.core.application.enums.ApplicationStatus;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -23,16 +25,18 @@ public class ApplicationDto extends BaseEntityDto {
     private String applicationCode;
 
     @Size(min = 1, max = 50, message = "Application Name can be from 1 to 50 character length")
-    @NotBlank(message = "Application Name is required")
+    @NotNull(message = "Application Name is required")
     private String name;
 
     @Size(min = 1, max = 500, message = "Application Name can be from 1 to 50 character length")
     private String description;
 
-    @NotBlank(message = "Application Criticality is required")
+    @NotNull(message = "Application Criticality is required")
     private ApplicationCriticality criticality;
 
-    @NotBlank(message = "Application Status is required")
+    @NotNull(message = "Application Status is required")
     private ApplicationStatus status;
+
+    private ApplicationPackageDto applicationPackage;
 
 }

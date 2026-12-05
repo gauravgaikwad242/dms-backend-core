@@ -37,9 +37,9 @@ public class ApplicationServiceImpl extends BaseService<Application, Application
     public ApplicationDto update(ApplicationDto dto) {
         Application application = this.applicationRepository.findById(dto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("ID not found"));
-                
+
         // applicationCode is immutable, so we don't update it here
-        application.setName(dto.getName());        
+        application.setName(dto.getName());
         application.setDescription(dto.getDescription());
         application.setCriticality(dto.getCriticality());
         application.setStatus(dto.getStatus());

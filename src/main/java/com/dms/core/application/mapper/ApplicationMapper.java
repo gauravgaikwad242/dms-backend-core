@@ -1,6 +1,7 @@
 package com.dms.core.application.mapper;
 
 import org.modelmapper.ModelMapper;
+import org.modelmapper.PropertyMap;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
@@ -8,24 +9,23 @@ import com.dms.core.application.dto.ApplicationDto;
 import com.dms.core.application.entity.Application;
 import com.dms.core.common.mapper.AbstractMapper;
 
-@Component 
+@Component
 public class ApplicationMapper extends AbstractMapper<Application, ApplicationDto> {
 
     public ApplicationMapper(ModelMapper modelMapper,
             @Qualifier("configuredModelMapper") ModelMapper configuredModelMapper) {
-        super(modelMapper, configuredModelMapper, ApplicationDto.class, Application.class);
+        super(modelMapper, configuredModelMapper, Application.class, ApplicationDto.class);
     }
 
     @Override
     public void configure() {
-        // PropertyMap<UserInfo, UserInfoDto> map = new PropertyMap<UserInfo,
-        // UserInfoDto>() {
-        // @Override
-        // protected void configure() {
-        // skip(destination.getUserAddresses()); // skip mapping the full object
-        // }
-        // };
-        // this.configuredModelMapper.addMappings(map);
+        PropertyMap<Application, ApplicationDto> map = new PropertyMap<Application, ApplicationDto>() {
+            @Override
+            protected void configure() {
+                skip(destination.getApplicationPackage()); // skip mapping the full object
+            }
+        };
+        this.configuredModelMapper.addMappings(map);
     }
 
     @Override

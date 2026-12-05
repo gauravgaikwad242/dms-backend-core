@@ -17,23 +17,23 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
-@MappedSuperclass 
+@MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
 @Getter
-@Setter 
+@Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public abstract class BaseEntity {
 
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
-    @CreatedDate 
+    @CreatedDate
     @Column(name = "created_at", updatable = false, nullable = false)
     private Instant createdAt;
 
-    @LastModifiedDate 
+    @LastModifiedDate
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 }

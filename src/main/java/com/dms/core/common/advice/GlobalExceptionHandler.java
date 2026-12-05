@@ -36,12 +36,27 @@ public class GlobalExceptionHandler {
     // @ExceptionHandler(Exception.class)
     // public ResponseEntity<String> handleGenericException(Exception ex) {
 
-    //     ex.printStackTrace();
+    // ex.printStackTrace();
 
-    //     return ResponseEntity
-    //             .status(HttpStatus.INTERNAL_SERVER_ERROR)
-    //             .body(ex.getClass().getName() + ": " + ex.getMessage());
+    // return ResponseEntity
+    // .status(HttpStatus.INTERNAL_SERVER_ERROR)
+    // .body(ex.getClass().getName() + ": " + ex.getMessage());
     // }
+
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ApiErrorResponse unhandledExceptionHandler(Exception ex) {
+        ApiErrorResponse response = new ApiErrorResponse(
+                false,
+                Instant.now(),
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                ex.getClass().getSimpleName(),
+                "COMMON_ERROR",
+                ex.getMessage(),
+                "",
+                null);
+        return response;
+    }
 
     @ExceptionHandler({ EntityAlreadyExistException.class })
     @ResponseStatus(HttpStatus.CONFLICT)

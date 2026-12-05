@@ -10,15 +10,15 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
-@Setter 
+@Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@NoArgsConstructor 
-@AllArgsConstructor 
+@NoArgsConstructor
+@AllArgsConstructor
 public class BaseEntityDto {
 
     // TODO implement group or payload
     private UUID id;
     private Instant createdAt;
     private Instant updatedAt;
-    
+
 }
